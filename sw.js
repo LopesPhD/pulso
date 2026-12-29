@@ -1,5 +1,5 @@
 // Abre sem internet: tenta a rede e usa a última cópia quando não houver sinal
-const CACHE='pulso-986cf6a3',FILES=['./','entrada.js','app.json','pulso.css','dados.js','runner.webp','manifest.webmanifest','icone-192.png','icone-512.png']
+const CACHE='pulso-af0ad03a',FILES=['./','entrada.js','app.json','pulso.css','dados.js','runner.webp','manifest.webmanifest','icone-192.png','icone-512.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x.startsWith('pulso-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
